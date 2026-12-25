@@ -128,6 +128,29 @@ ol.num li::marker{color:var(--pe);font-weight:600}
 @media(max-width:420px){.les .r{grid-template-columns:minmax(0,1fr)}}
 .home-h p.aluno{font-size:14px;margin:10px 0 0;letter-spacing:.02em}
 .src a{color:var(--pe)}
+.bdj{margin:0 0 22px}
+.bdj figcaption{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:0 0 8px}
+.bdj figcaption b{font:700 18px "Plus Jakarta Sans",Figtree,sans-serif}
+.bdj figcaption span,.bdj .sq{font-size:14px;color:var(--mut)}
+.bdj .sq{margin:14px 0 6px;font-weight:600}
+.tray{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:22px;border:3px solid #9aa4a8;background:linear-gradient(135deg,#cdd4d7,#eef1f2 30%,#c4cccf 62%,#e3e8ea);box-shadow:inset 0 2px 7px rgba(40,50,55,.4),0 3px 9px rgba(40,30,20,.2)}
+.tray section{flex:1 1 auto;max-width:100%;background:rgba(255,255,255,.55);border:1px solid rgba(95,104,108,.28);border-radius:13px;padding:7px 6px 8px}
+.tray h3{font-size:13px;font-weight:700;color:#5a2f20;margin:0 4px 5px;line-height:1.2}
+.tray ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 4px}
+.tray li{width:76px;text-align:center}
+.tray svg{display:block;width:62px;height:81px;margin:0 auto 3px;filter:drop-shadow(1px 2px 1.5px rgba(30,40,45,.38))}
+.tray li span{display:block;font-size:12px;line-height:1.2;font-weight:500;color:#2f2520}
+.tray .kit div{display:flex;flex-wrap:wrap;gap:3px 0}
+.tray .kit svg{width:40px;height:52px;margin:0}
+.tray .kit p{margin:3px 4px 0;font-size:12px;line-height:1.3;font-weight:500;color:#2f2520;width:0;min-width:calc(100% - 8px)}
+.tray li.w{width:150px}.tray li.w svg{width:142px;height:120px}.tray li.xl{width:100%}.tray li.xl svg{width:min(100%,460px);height:auto}
+.qd .tray section{flex-basis:100%}
+.tray.ex{background:none;border:2px dashed var(--mut);box-shadow:none}
+.tray.ex section{background:#f3efe7}
+.dk .tray:not(.ex){background:linear-gradient(135deg,#8d979b,#b3bcc0 30%,#848e92 62%,#a5afb3);border-color:#6b7478}
+.dk .tray section{background:rgba(247,246,242,.86)}
+.irp{margin-top:12px;font:600 15px Figtree,system-ui,sans-serif;color:var(--pe);background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+@media(max-width:480px){.tray{padding:6px;gap:5px}.tray section{padding:5px 3px 6px}.tray ul{gap:6px 2px}.tray li{width:64px}.tray svg{width:50px;height:65px}.tray li span{font-size:11.5px;line-height:1.15;letter-spacing:-.015em}.tray .kit svg{width:34px;height:44px}.tray li.w{width:calc(50% - 1px)}.tray li.w svg{width:100%;height:auto;max-width:150px}.tray li.w span{font-size:12.5px}.tray li.xl{width:100%}.tray li.xl svg{width:100%;height:auto}}
 footer{margin-top:40px;font-size:13px;color:var(--mut)}
 @media(max-width:420px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}.tile{min-height:108px;padding:14px}.tile b{font-size:17px}}
 </style>
@@ -145,6 +168,8 @@ footer{margin-top:40px;font-size:13px;color:var(--mut)}
  <div class="bar" id="bar" hidden><button class="back" id="back" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button><div class="crumb" id="crumb"></div></div>
  <main id="view"><div class="home-h"><h1>Guia Clínico</h1><p>Carregando…</p></div></main>
 </div>
+<script src="bandejas.js"></script>
+<script src="quadros.js"></script>
 <script>
 {
 /* ---------- fontes ---------- */
@@ -541,6 +566,17 @@ const PED={id:"ped",t:"Odontopediatria",s:"Endo de decíduo, exodontia, manejo, 
   L("posopex","Pós-operatório e acidentes","Orientação aos pais",ul(["Morder a gaze","Gelo de 4 a 6 h","Alimentação líquida e fria por 24 h","Analgésico por via oral"])+blk("Avulsão do permanente","Reposicionar, imobilizar com sutura, anti-inflamatório e antibiótico, acompanhar.")),
   L("ulectomia","Ulectomia","Gengiva fibrosa sobre o permanente",steps([["Anestesia"],["Demarcar a gengiva com bisturi sobre a incisal"],["Sindesmotomia"],["Apreender e remover o tecido","Expor a borda incisal."],["Morder gaze por 30 min"]])+blk("Orientar",ul(["Sem bochecho por 24 h","Dieta pastosa e fria, repouso","Gelo por 6 h","Clorexidina 0,12% após 24 h","Evitar sol"])))
  ]),
+ N("manten","Mantenedores de espaço","Banda-alça e arco lingual",[
+  L("banda","Banda-alça","Perda de um molar decíduo de um lado",
+   blk("Quando usar",ul(["Perda precoce de um molar decíduo, com dente de apoio atrás e outro à frente","Sucessor antes do estágio 6 de Nolla: ainda vai demorar para erupcionar"]))
+   +steps([["Radiografia e exame","Ver o sucessor, o osso sobre ele e o espaço disponível."],["Separador elástico no dente de apoio","Alguns dias antes de provar a banda."],["Escolher e adaptar a banda","Justa, com a borda acompanhando a gengiva e sem prender na oclusão."],["Moldar com a banda em posição","Alginato; depois passar a banda para o molde e vazar em gesso."],["Laboratório solda a alça","Larga o bastante para o pré-molar erupcionar e encostando no dente da frente."],["Provar","Sem apertar a gengiva e sem contato alto."],["Profilaxia, isolamento relativo e cimentação com ionômero","Remover excessos e passar fio dental."],["Orientar e controlar","Escovar bem, evitar alimento pegajoso; voltar se soltar. Remover quando o sucessor começar a erupcionar."]])
+   +blk("Atenção","A banda-alça guarda o espaço, mas não devolve a mastigação nem impede o antagonista de descer.")
+   +imp("Passo a passo de literatura de odontopediatria. Não veio dos seus slides: confira com a professora.")),
+  L("arco","Arco lingual","Perdas nos dois lados da mandíbula",
+   blk("Quando usar",ul(["Perda precoce de molares decíduos dos dois lados na mandíbula","Incisivos permanentes inferiores já erupcionados: eles nascem por lingual e o arco pode atrapalhar","Apoio nos primeiros molares permanentes (ou segundos molares decíduos)"]))
+   +steps([["Radiografia e exame","Sucessores, espaço e saúde dos dentes de apoio."],["Separadores nos dois molares de apoio"],["Escolher e adaptar as duas bandas"],["Moldar com as bandas em posição","Passar as bandas para o molde na posição certa e vazar em gesso."],["Laboratório faz o arco","Fio encostando no cíngulo dos incisivos, sem tocar a gengiva e longe dos sucessores."],["Provar","Tem que assentar passivo, sem forçar os dentes."],["Profilaxia, isolamento relativo e cimentação com ionômero","Remover excessos."],["Controle periódico","Ver cimento, higiene e erupção. Remover quando os sucessores erupcionarem."]])
+   +imp("Passo a passo de literatura de odontopediatria. Não veio dos seus slides: confira com a professora."))
+ ]),
  L("erupcao","Cronologia de erupção","Decíduos e permanentes",
   blk("Decíduos (mês de erupção)",tbl([["Incisivo central inferior","6 a 10"],["Incisivo central superior","7 a 8"],["Incisivo lateral superior","9 a 13"],["Incisivo lateral inferior","10 a 16"],["Primeiro molar superior","13 a 19"],["Primeiro molar inferior","14 a 18"],["Canino inferior","16 a 22"],["Canino superior","16 a 22"],["Segundo molar inferior","23 a 31"],["Segundo molar superior","25 a 33"]]))
   +blk("Permanentes (ano de erupção)",tbl([["Primeiro molar inferior e superior","6"],["Incisivo central inferior","6 a 7"],["Incisivo central superior","7 a 8"],["Incisivo lateral inferior","7 a 8"],["Incisivo lateral superior","8 a 9"],["Canino inferior","9 a 10"],["Primeiro pré-molar inferior","10 a 12"],["Primeiro pré-molar superior","10 a 11"],["Segundo pré-molar superior e inferior","11 a 12"],["Canino superior","11 a 12"],["Segundo molar inferior","11 a 13"],["Segundo molar superior","12 a 13"],["Terceiro molar","17 a 21"]]))
@@ -787,6 +823,7 @@ const render=()=>{
  }else if(n.leaf){
   const L=n.leaf,dose=/^(adulto|crianca)$/.test(n.id)&&trail.length>2;
   h=`<div class="view-h"><h1>${dose?trail[trail.length-2].t:n.t}</h1><p>${dose?n.t:(n.s||'')}</p></div>`;
+  const bd=BANDEJAS.html(path.join('-'));if(bd)h+=bd+'<button class="irp" id="irp">Ir para o conteúdo</button><div id="conteudo"></div>';
   if(L.an)h+=anPanel();
   if(L.calc){curCalc=L.calc;h+=kidPanel()}
   h+=L.h+(dose?srcHtml(L.src):'');
@@ -799,6 +836,7 @@ const render=()=>{
   if(n.id==='dent')h+=BLACK;
  }
  view.innerHTML=h;window.scrollTo(0,0);
+ const ir=document.getElementById('irp');if(ir)ir.addEventListener('click',()=>{scrollTo({top:document.getElementById('conteudo').getBoundingClientRect().top+scrollY-bar.offsetHeight})});
  const ak=document.getElementById('akg');if(ak){ak.addEventListener('input',()=>{save(ak.value);drawAn()});drawAn()}
  if(curCalc){const ci=document.getElementById('cid'),ck=document.getElementById('ckg');
   ci.addEventListener('input',()=>{const a=parseFloat(ci.value);if(isFinite(a)){ck.value=a*2+9;save(ck.value)}drawKid()});
